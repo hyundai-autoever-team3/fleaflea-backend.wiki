@@ -1,0 +1,111 @@
+{
+  "measuredAt": "2026-10-08",
+  "timezone": "Asia/Seoul",
+  "cloud": "GCP",
+  "region": "asia-northeast3",
+  "serverMachine": "e2-standard-2",
+  "loadGeneratorMachine": "e2-standard-2",
+  "backendReplicas": 2,
+  "backendCpuLimitEach": 1,
+  "backendMemoryLimitEach": "1 GiB",
+  "baselineCommit": "5513ea4",
+  "lockCommit": "ebf9a34",
+  "profilingCommit": "8d66796",
+  "readShare": 0.8,
+  "writeShare": 0.2,
+  "rates": [
+    100,
+    200,
+    300,
+    500
+  ],
+  "durationSeconds": 60,
+  "gracefulStopSeconds": 15,
+  "preAllocatedVUs": 100,
+  "maxVUs": 1000,
+  "distributions": {
+    "single": 1,
+    "spread": 20
+  },
+  "comparisonRepeats": 3,
+  "warmup": {
+    "vus": 10,
+    "durationSeconds": 20
+  },
+  "order": [
+    "before-r1",
+    "after-r1",
+    "after-r2",
+    "before-r2",
+    "before-r3",
+    "after-r3"
+  ],
+  "distributionOrder": {
+    "r1": [
+      "single",
+      "spread"
+    ],
+    "r2": [
+      "spread",
+      "single"
+    ],
+    "r3": [
+      "single",
+      "spread"
+    ]
+  },
+  "limits": [
+    "First 100 req/s condition may include startup/JIT effects.",
+    "Server CPU window includes collection preparation and cleanup.",
+    "Runner CPU is unavailable for before-r1-single-100.",
+    "before-r1-spread-100 was replaced after a shell-wrapper failure, following a fresh baseline and single-100 audit run.",
+    "Only existing versus Redis+DB lock compared; DB-only variant not measured.",
+    "Two backends and PostgreSQL/Redis/MinIO share one server VM."
+  ],
+  "profiling": {
+    "initial": {
+      "afterWarmupRates": [
+        200,
+        500
+      ],
+      "distributionOrder": [
+        "single",
+        "spread"
+      ],
+      "outcome": "overloaded; retained, not pooled"
+    },
+    "matchedControl": {
+      "versionOrder": [
+        "ebf9a34",
+        "8d66796"
+      ],
+      "restoreDatabasePerVersion": true,
+      "workflowWarmupSeconds": 20,
+      "conditionOrder": [
+        "100-single",
+        "100-spread",
+        "200-single",
+        "200-spread"
+      ],
+      "repeats": 1
+    },
+    "continuedProfiling": {
+      "version": "8d66796",
+      "conditionOrder": [
+        "500-single",
+        "500-spread"
+      ],
+      "repeats": 1
+    },
+    "timingSnapshotConditions": [
+      "200-single",
+      "200-spread",
+      "500-single",
+      "500-spread"
+    ],
+    "limits": [
+      "Sequential one-pass diagnostics do not establish zero instrumentation overhead or isolate a single cause.",
+      "Initial and supplemental profiles are not merged with the 48 comparison runs."
+    ]
+  }
+}

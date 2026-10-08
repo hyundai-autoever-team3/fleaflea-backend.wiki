@@ -1,0 +1,206 @@
+{
+  "method": "Separate diagnostic runs; never pooled with the 48-run matrix",
+  "runs": [
+    {
+      "run": "chapter1-check-after-single-100",
+      "p95_ms": 57.147516,
+      "rps": 99.9958265931107,
+      "error_pct": 0,
+      "dropped": 0,
+      "busy": 0,
+      "successful_write_rps": 20.012495873742036
+    },
+    {
+      "run": "chapter1-check-after-single-200",
+      "p95_ms": 17.81137,
+      "rps": 199.9936495408698,
+      "error_pct": 0,
+      "dropped": 0,
+      "busy": 0,
+      "successful_write_rps": 40.0120617071601
+    },
+    {
+      "run": "chapter1-check-after-spread-100",
+      "p95_ms": 10.2332,
+      "rps": 100.00326655562556,
+      "error_pct": 0,
+      "dropped": 0,
+      "busy": 0,
+      "successful_write_rps": 20.013984858074704
+    },
+    {
+      "run": "chapter1-check-after-spread-200",
+      "p95_ms": 10.642231,
+      "rps": 199.991631724207,
+      "error_pct": 0,
+      "dropped": 0,
+      "busy": 0,
+      "successful_write_rps": 40.01165800931764
+    },
+    {
+      "run": "chapter1-check-profile-single-100",
+      "p95_ms": 340.096412,
+      "rps": 99.99054793732537,
+      "error_pct": 0,
+      "dropped": 0,
+      "busy": 0,
+      "successful_write_rps": 20.01143943888148
+    },
+    {
+      "run": "chapter1-check-profile-single-200",
+      "p95_ms": 21.112121,
+      "rps": 199.99308301233413,
+      "error_pct": 0,
+      "dropped": 0,
+      "busy": 0,
+      "successful_write_rps": 40.011948363687544
+    },
+    {
+      "run": "chapter1-check-profile-spread-100",
+      "p95_ms": 10.673753,
+      "rps": 100.00098896995382,
+      "error_pct": 0,
+      "dropped": 0,
+      "busy": 0,
+      "successful_write_rps": 20.01352903731287
+    },
+    {
+      "run": "chapter1-check-profile-spread-200",
+      "p95_ms": 11.352609,
+      "rps": 199.987735120985,
+      "error_pct": 0,
+      "dropped": 0,
+      "busy": 0,
+      "successful_write_rps": 40.010878428921345
+    },
+    {
+      "run": "chapter1-recheck-single-200",
+      "p95_ms": 3082.54344405,
+      "rps": 197.9409884105977,
+      "error_pct": 0.20906506104699782,
+      "dropped": 43,
+      "busy": 25,
+      "successful_write_rps": 39.18099344103401
+    },
+    {
+      "run": "chapter1-warmed-profile-single-500",
+      "p95_ms": 5029.135955399997,
+      "rps": 467.4248623571922,
+      "error_pct": 1.539942252165544,
+      "dropped": 909,
+      "busy": 448,
+      "successful_write_rps": 86.29653979514914
+    },
+    {
+      "run": "chapter1-warmed-profile-spread-500",
+      "p95_ms": 1693.6967359999996,
+      "rps": 493.6017112294033,
+      "error_pct": 0.2092968301657496,
+      "dropped": 378,
+      "busy": 62,
+      "successful_write_rps": 97.69391462505456
+    }
+  ],
+  "profiles": [
+    {
+      "run": "chapter1-check-profile-single-200",
+      "metrics": {
+        "redis.lock.acquire?tag=outcome:acquired": {
+          "count": 2401.0,
+          "mean_ms": 4.453041226155766
+        },
+        "redis.lock.acquire?tag=outcome:timeout": {
+          "count": 0,
+          "mean_ms": null
+        },
+        "redis.lock.hold": {
+          "count": 2401.0,
+          "mean_ms": 3.2927073107038702
+        },
+        "market.locked.lookup": {
+          "count": 2401.0,
+          "mean_ms": 0.8095704102457305
+        },
+        "market.change.execution": {
+          "count": 2401.0,
+          "mean_ms": 3.2700903256976286
+        }
+      }
+    },
+    {
+      "run": "chapter1-check-profile-spread-200",
+      "metrics": {
+        "redis.lock.acquire?tag=outcome:acquired": {
+          "count": 2401.0,
+          "mean_ms": 0.7609408159100355
+        },
+        "redis.lock.acquire?tag=outcome:timeout": {
+          "count": 0,
+          "mean_ms": null
+        },
+        "redis.lock.hold": {
+          "count": 2401.0,
+          "mean_ms": 2.6108653444398198
+        },
+        "market.locked.lookup": {
+          "count": 2401.0,
+          "mean_ms": 0.6096152753019578
+        },
+        "market.change.execution": {
+          "count": 2401.0,
+          "mean_ms": 2.5971551878384
+        }
+      }
+    },
+    {
+      "run": "chapter1-warmed-profile-single-500",
+      "metrics": {
+        "redis.lock.acquire?tag=outcome:acquired": {
+          "count": 5371.0,
+          "mean_ms": 2379.906913442748
+        },
+        "redis.lock.acquire?tag=outcome:timeout": {
+          "count": 448.0,
+          "mean_ms": 5008.278083564731
+        },
+        "redis.lock.hold": {
+          "count": 5371.0,
+          "mean_ms": 5.652918415192702
+        },
+        "market.locked.lookup": {
+          "count": 5371.0,
+          "mean_ms": 1.3464263157698755
+        },
+        "market.change.execution": {
+          "count": 5371.0,
+          "mean_ms": 5.631169706758517
+        }
+      }
+    },
+    {
+      "run": "chapter1-warmed-profile-spread-500",
+      "metrics": {
+        "redis.lock.acquire?tag=outcome:acquired": {
+          "count": 5863.0,
+          "mean_ms": 787.2418392439024
+        },
+        "redis.lock.acquire?tag=outcome:timeout": {
+          "count": 62.0,
+          "mean_ms": 5020.370904612906
+        },
+        "redis.lock.hold": {
+          "count": 5863.0,
+          "mean_ms": 96.62860003104214
+        },
+        "market.locked.lookup": {
+          "count": 5863.0,
+          "mean_ms": 4.181051513047928
+        },
+        "market.change.execution": {
+          "count": 5863.0,
+          "mean_ms": 96.56569642316222
+        }
+      }
+    }
+  ]
+}

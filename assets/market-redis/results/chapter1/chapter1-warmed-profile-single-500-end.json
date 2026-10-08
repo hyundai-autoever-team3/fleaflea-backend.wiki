@@ -1,0 +1,56 @@
+{
+  "8080": {
+    "redis.lock.acquire?tag=outcome:acquired": {
+      "COUNT": 7071.0,
+      "TOTAL_TIME": 4779.460967256,
+      "MAX": 5.768458708
+    },
+    "redis.lock.acquire?tag=outcome:timeout": {
+      "COUNT": 121.0,
+      "TOTAL_TIME": 606.288790941,
+      "MAX": 5.13654082
+    },
+    "redis.lock.hold": {
+      "COUNT": 7071.0,
+      "TOTAL_TIME": 51.826505859,
+      "MAX": 0.101011953
+    },
+    "market.locked.lookup": {
+      "COUNT": 7071.0,
+      "TOTAL_TIME": 12.08835237,
+      "MAX": 0.070567225
+    },
+    "market.change.execution": {
+      "COUNT": 7071.0,
+      "TOTAL_TIME": 51.584399767,
+      "MAX": 0.100996923
+    }
+  },
+  "8082": {
+    "redis.lock.acquire?tag=outcome:acquired": {
+      "COUNT": 6985.0,
+      "TOTAL_TIME": 8343.293962745,
+      "MAX": 5.621059688
+    },
+    "redis.lock.acquire?tag=outcome:timeout": {
+      "COUNT": 327.0,
+      "TOTAL_TIME": 1637.419790496,
+      "MAX": 5.076975944
+    },
+    "redis.lock.hold": {
+      "COUNT": 6985.0,
+      "TOTAL_TIME": 60.532839983,
+      "MAX": 0.107843583
+    },
+    "market.locked.lookup": {
+      "COUNT": 6985.0,
+      "TOTAL_TIME": 14.389092069,
+      "MAX": 0.082508335
+    },
+    "market.change.execution": {
+      "COUNT": 6985.0,
+      "TOTAL_TIME": 60.322990385,
+      "MAX": 0.107823392
+    }
+  }
+}
