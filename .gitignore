@@ -1,0 +1,5 @@
+**/test-data.json
+**/.env
+**/*.key
+**/ca.crt
+**/local-results/

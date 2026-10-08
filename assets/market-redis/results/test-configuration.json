@@ -1,0 +1,48 @@
+{
+  "Zone": "asia-northeast3-a",
+  "MachineType": "e2-standard-2",
+  "BackendContainers": 2,
+  "BackendCpuLimitEach": 1,
+  "BackendMemoryLimitEach": "1g",
+  "BeforeCommit": "5513ea4",
+  "AfterCommit": "ebf9a34",
+  "K6Version": "2.3.0",
+  "Repetitions": 2,
+  "VUs": [
+    10,
+    50,
+    100
+  ],
+  "DurationSeconds": 45,
+  "ImageWorkflowDurationSeconds": 30,
+  "ImageFixtureBytes": 77,
+  "LargeImageFixtureBytes": 1180588,
+  "MixedReadRatio": 0.8,
+  "MixedWriteRatio": 0.2,
+  "MixedOfferedRequestsPerSecond": [
+    100,
+    500
+  ],
+  "MixedMaximumVUs": 200,
+  "Storage": "isolated MinIO; no production S3 credentials",
+  "Protocol": "HTTPS with trusted test CA",
+  "Scope": "market Redis locking plus PostgreSQL pessimistic locking",
+  "Order": [
+    "before-r0",
+    "after-r0",
+    "after-r1",
+    "before-r1"
+  ],
+  "FinalActualWriteMaximumVUs": 1000,
+  "FinalActualWriteDurationSeconds": 60,
+  "FinalNginxWorkerConnections": 4096,
+  "FinalNginxWorkerRlimitNofile": 16384,
+  "ActualWritePayload": "unique title per write",
+  "ExploratoryMixedPayload": "same title per write; not actual repeated DB updates",
+  "BasicRuns": 32,
+  "ConcurrentUpdatePairsEachVariant": 100,
+  "JourneyIterationsEachVariant": 20,
+  "ResultLimits": "single isolated VM containing DB, Redis, MinIO and two backend containers; not a production sizing guarantee",
+  "K6ImageDigest": "grafana/k6@sha256:e66db15b860113878fa74670e31f5e274830b7b6e42c8bff28b2f2d86a257603",
+  "ResumeSmokeChecksPassed": true
+}

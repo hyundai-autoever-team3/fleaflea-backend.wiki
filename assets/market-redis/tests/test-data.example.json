@@ -1,0 +1,66 @@
+{
+  "accounts": [
+    {
+      "memberId": 1,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_0_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 2,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_1_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 3,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_2_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 4,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_3_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 5,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_4_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 6,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_5_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 7,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_6_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 8,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_7_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 9,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_8_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 10,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_9_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 11,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_10_ACCESS_TOKEN"
+    },
+    {
+      "memberId": 12,
+      "token": "REPLACE_WITH_TEST_ACCOUNT_11_ACCESS_TOKEN"
+    }
+  ],
+  "markets": [
+    {
+      "marketId": 1,
+      "inviteCode": "REPLACE_WITH_TEST_MARKET_0_INVITE_CODE"
+    },
+    {
+      "marketId": 2,
+      "inviteCode": "REPLACE_WITH_TEST_MARKET_1_INVITE_CODE"
+    },
+    {
+      "marketId": 3,
+      "inviteCode": "REPLACE_WITH_TEST_MARKET_2_INVITE_CODE"
+    }
+  ]
+}

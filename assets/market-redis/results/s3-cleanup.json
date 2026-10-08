@@ -1,0 +1,6 @@
+{
+  "bucket": "fleaflea-perf",
+  "remaining_objects_after_create_replace_delete": 0,
+  "cleanup_passed": true,
+  "storage": "isolated MinIO; not production AWS S3"
+}
