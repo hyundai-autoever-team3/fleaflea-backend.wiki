@@ -87,11 +87,11 @@
   "chapter1-warmed-profile-spread-500.json": "dcbc2411f5ea8f62b5dd0f310d187c2664e9e1a305660e929f080eb41bce7dbb",
   "market-lock-comparison.png": "b335927ce21701068669198e113fac5591fd3e5d7bd8406c884d42c0e408f2ef",
   "market-lock-drops.png": "a08b19622880ab7c8b3d1afc28b162f2ebcb85d1e15ed941e1be82f4509506d3",
-  "market-lock-groups.csv": "4cbce8fd49db647be0da30ffe7e03815708c806ae849857f0473228bdcef08c3",
-  "market-lock-runs.csv": "243faddf11085351a52b929fca62cb7932b5e3d9db4e613adba33abd0b5f7cad",
-  "resources.json": "97e53300255242a9f669de0471b02924c5ac333aa827d68265b0d5ee83576db3",
-  "summary.json": "41102665f7edcce8541310bba8830b7f8b0f369deeb273ecf7ee514c40950d56",
-  "supplemental-runs.csv": "06deacd50cf591e376786e09d5c3dff28cc7551a6270572f1023a0b6816fc58f",
-  "supplemental.json": "48c58956e2fef0c9f1d0e5e2605f8afd779714218b44fe6963189cf6312cb78b",
-  "test-configuration.json": "b965297d490170372ec2583aabba40718dcc10a8050596a6bfdc58f4c6a112b0"
+  "market-lock-groups.csv": "bf57b3ed75733e684311a5832a1fb143435e2250563aaf51f2bae48741cfdadd",
+  "market-lock-runs.csv": "92e9c29c7e855d425056cbfcfcb107e507eda892c6ef3304db082cbd81556829",
+  "resources.json": "4d3e351d9953b74fecc0d7d3a28713cc985d47dec232413eef5e63b1f0a14d5f",
+  "summary.json": "cc7d02ba0ec0139452e7c823fb6a562e9fb3d4f2ed0459e9d1dae30c413bd8f6",
+  "supplemental-runs.csv": "33bb55d48c127b436866603579c98805cdef43ea6c6b8f5d5501a84146bc1fb1",
+  "supplemental.json": "88ae0eaa272656276390c317e64125dda7b077e35c6d67ce8a82cf92739882f3",
+  "test-configuration.json": "6c0239a6a0d3c98c63b3b58efacdf78c724fbf12d90763488dd0e7a8086d0e23"
 }
