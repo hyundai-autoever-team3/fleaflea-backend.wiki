@@ -1,0 +1,15 @@
+services:
+  app:
+    image: fleaflea-perf:chat-edb79ef
+    environment:
+      CHAT_REDIS_ENABLED: ${CHAT_REDIS_ENABLED:-true}
+      CHAT_REDIS_CHANNEL_PREFIX: perf:chapter4:chat
+      REDIS_HEALTH_ENABLED: 'false'
+      LOG_LEVEL_APP: WARN
+  app-replica:
+    image: fleaflea-perf:chat-edb79ef
+    environment:
+      CHAT_REDIS_ENABLED: ${CHAT_REDIS_ENABLED:-true}
+      CHAT_REDIS_CHANNEL_PREFIX: perf:chapter4:chat
+      REDIS_HEALTH_ENABLED: 'false'
+      LOG_LEVEL_APP: WARN

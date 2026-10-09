@@ -1,0 +1,323 @@
+{
+  "metrics": {
+    "chat_out_of_order": {
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "ws_connecting": {
+      "values": {
+        "avg": 2164.7500443724985,
+        "med": 2421.1163834999998,
+        "p(90)": 3020.4739657000005,
+        "p(95)": 3140.18419975,
+        "p(99)": 3351.91461993,
+        "max": 3396.466373
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "ws_msgs_sent": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 11799,
+        "rate": 220.7437292498681
+      }
+    },
+    "chat_recovered_messages": {
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "chat_unexpected_disconnects": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      }
+    },
+    "chat_socket_errors": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "count": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      }
+    },
+    "chat_completed_pairs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 200,
+        "rate": 3.7417362361194693
+      },
+      "thresholds": {
+        "count==200": {
+          "ok": true
+        }
+      }
+    },
+    "chat_read_received": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 2199,
+        "rate": 41.140389916133564
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 200,
+        "min": 200,
+        "max": 200
+      }
+    },
+    "chat_typing_received": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 37.66057521654246,
+        "count": 2013
+      }
+    },
+    "ws_msgs_received": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 13673,
+        "rate": 255.80379778230753
+      }
+    },
+    "chat_message_received": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 2199,
+        "rate": 41.140389916133564
+      }
+    },
+    "chat_duplicates": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      }
+    },
+    "chat_message_sent": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3000,
+        "rate": 56.12604354179204
+      }
+    },
+    "chat_missing": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 1612
+      },
+      "thresholds": {
+        "rate==0": {
+          "ok": true
+        }
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.5,
+        "passes": 200,
+        "fails": 200
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": false
+        }
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 2294147,
+        "rate": 42920.464804423864
+      }
+    },
+    "ws_session_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 52044.659982772486,
+        "med": 52704.9008045,
+        "p(90)": 53294.105928,
+        "p(95)": 53309.330911100005,
+        "p(99)": 53337.445755299996,
+        "max": 53420.215812
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 53446.384327,
+        "avg": 52119.454427104974,
+        "med": 52767.3952345,
+        "p(90)": 53377.654502,
+        "p(95)": 53398.879901,
+        "p(99)": 53427.82000413
+      }
+    },
+    "vus": {
+      "contains": "default",
+      "values": {
+        "value": 110,
+        "min": 110,
+        "max": 200
+      },
+      "type": "gauge"
+    },
+    "chat_business_errors": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      }
+    },
+    "ws_sessions": {
+      "contains": "default",
+      "values": {
+        "count": 400,
+        "rate": 7.4834724722389385
+      },
+      "type": "counter"
+    },
+    "chat_message_acknowledged": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1612,
+        "rate": 30.158394063122923
+      }
+    },
+    "chat_ack_latency_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 18330,
+        "p(90)": 22886,
+        "p(95)": 23308,
+        "p(99)": 24296.909999999996,
+        "max": 24859,
+        "avg": 16598.536600496278
+      }
+    },
+    "chat_relay_latency_ms": {
+      "contains": "time",
+      "values": {
+        "avg": 11373.304229195088,
+        "med": 13331,
+        "p(90)": 15643.6,
+        "p(95)": 15882.9,
+        "p(99)": 16326.119999999999,
+        "max": 16441
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": false
+        }
+      },
+      "type": "trend"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 5308401,
+        "rate": 99313.18188776413
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 200,
+        "rate": 3.7417362361194693
+      }
+    }
+  },
+  "root_group": {
+    "checks": [
+      {
+        "name": "both STOMP clients connected",
+        "path": "::both STOMP clients connected",
+        "id": "e54fa6dc4b1c002c3697326f13083f2e",
+        "passes": 200,
+        "fails": 0
+      },
+      {
+        "name": "all sent messages acknowledged",
+        "path": "::all sent messages acknowledged",
+        "id": "caebaffeaa1a171199bb62184b95a35f",
+        "passes": 0,
+        "fails": 200
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": []
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "med",
+      "p(90)",
+      "p(95)",
+      "p(99)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 53451.121987
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "measuredApplication": "edb79ef1d8ed44f003c5767de239028aad8aae5c",
+  "scenarioCommit": "f3a7eabdec64d0c1ba4014e9a06bf9fec1ae517c",
+  "scenarioSha256": "307366818FA0A44CEF75410D9C380BEFE79120506E2AB54C838506D04488EF8A",
+  "k6Image": "grafana/k6@sha256:e66db15b860113878fa74670e31f5e274830b7b6e42c8bff28b2f2d86a257603",
+  "k6Version": "2.3.0",
+  "region": "asia-northeast3",
+  "machineType": "e2-standard-2",
+  "backendCount": 2,
+  "backendCpu": 1,
+  "backendMemory": "1GiB",
+  "jvm": "-Xms256m -Xmx768m",
+  "sharedServerServices": [
+    "backend-a",
+    "backend-b",
+    "PostgreSQL16",
+    "Redis7.4",
+    "MinIO"
+  ],
+  "generatorSeparateVm": true,
+  "messageIntervalMs": 3000,
+  "matrixPairs": [
+    10,
+    50,
+    100,
+    200
+  ],
+  "matrixRepeats": 3,
+  "matrixSeconds": 45,
+  "tlsVerification": true,
+  "runDate": "2026-10-09",
+  "productionTouched": false
+}

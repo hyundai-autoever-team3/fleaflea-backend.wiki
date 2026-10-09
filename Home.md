@@ -8,3 +8,4 @@ FleaFlea를 개발하며 겪은 문제와 해결 과정을 모은 팀 기술 기
 | --- | --- | --- | --- |
 | 마켓 | 동시성·성능 | [Redis를 사용하면 성능도 좋아질까? — 마켓 분산 락을 k6로 검증하기](./Redis-분산-락-도입과-k6-시나리오-테스트) | [SeungJunS0ng](https://github.com/SeungJunS0ng) |
 | 마켓 | 동시성·성능 | [같은 마켓에 몰린 요청은 얼마나 기다릴까? — 집중·분산 48회 비교](./같은-마켓에-몰린-요청은-얼마나-기다릴까) | [SeungJunS0ng](https://github.com/SeungJunS0ng) |
+| 채팅 | 실시간 전달·성능 | [서버가 달라도 채팅은 이어질까? — Redis Pub/Sub 외부 k6 검증](./서버가-달라도-채팅은-이어질까) | [SeungJunS0ng](https://github.com/SeungJunS0ng) |

@@ -1,0 +1,107 @@
+[
+  {
+    "run": "chat-local-control",
+    "persisted": 200,
+    "distinct": 200
+  },
+  {
+    "run": "chat-local-warmup",
+    "persisted": 8,
+    "distinct": 8
+  },
+  {
+    "run": "chat-reconnect-p20",
+    "persisted": 200,
+    "distinct": 200
+  },
+  {
+    "run": "chat-redis-fault-p20",
+    "persisted": 300,
+    "distinct": 300
+  },
+  {
+    "run": "chat-redis-warmup",
+    "persisted": 140,
+    "distinct": 140
+  },
+  {
+    "run": "chat-relay-r1-p10",
+    "persisted": 150,
+    "distinct": 150
+  },
+  {
+    "run": "chat-relay-r1-p100",
+    "persisted": 1500,
+    "distinct": 1500
+  },
+  {
+    "run": "chat-relay-r1-p200",
+    "persisted": 3000,
+    "distinct": 3000
+  },
+  {
+    "run": "chat-relay-r1-p50",
+    "persisted": 750,
+    "distinct": 750
+  },
+  {
+    "run": "chat-relay-r2-p10",
+    "persisted": 150,
+    "distinct": 150
+  },
+  {
+    "run": "chat-relay-r2-p100",
+    "persisted": 1500,
+    "distinct": 1500
+  },
+  {
+    "run": "chat-relay-r2-p200",
+    "persisted": 3000,
+    "distinct": 3000
+  },
+  {
+    "run": "chat-relay-r2-p50",
+    "persisted": 750,
+    "distinct": 750
+  },
+  {
+    "run": "chat-relay-r3-p10",
+    "persisted": 150,
+    "distinct": 150
+  },
+  {
+    "run": "chat-relay-r3-p100",
+    "persisted": 1500,
+    "distinct": 1500
+  },
+  {
+    "run": "chat-relay-r3-p200",
+    "persisted": 3000,
+    "distinct": 3000
+  },
+  {
+    "run": "chat-relay-r3-p50",
+    "persisted": 750,
+    "distinct": 750
+  },
+  {
+    "run": "chat-smoke",
+    "persisted": 16,
+    "distinct": 16
+  },
+  {
+    "run": "chat-soak-p100",
+    "persisted": 6000,
+    "distinct": 6000
+  },
+  {
+    "run": "chat-spike-p400",
+    "persisted": 4000,
+    "distinct": 4000
+  },
+  {
+    "run": "chat-without-redis",
+    "persisted": 200,
+    "distinct": 200
+  }
+]
