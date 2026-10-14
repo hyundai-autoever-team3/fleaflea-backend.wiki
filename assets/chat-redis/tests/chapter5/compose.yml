@@ -1,0 +1,27 @@
+services:
+  app:
+    image: fleaflea-perf:chat187-ac776e0
+    environment:
+      APP_ENV: perf
+      CHAT_REDIS_ENABLED: 'true'
+      CHAT_REDIS_CHANNEL_PREFIX: perf:chat187:chat
+      REDIS_HEALTH_ENABLED: 'false'
+      OTEL_JAVAAGENT_ENABLED: 'false'
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      JAVA_OPTS: '-Xms256m -Xmx768m -Xlog:gc*:file=/tmp/chat187-gc.log:time,uptime,level,tags:filecount=3,filesize=16M'
+    ports: ['127.0.0.1:18081:8081']
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:8080/readyz]
+  app-replica:
+    image: fleaflea-perf:chat187-ac776e0
+    environment:
+      APP_ENV: perf
+      CHAT_REDIS_ENABLED: 'true'
+      CHAT_REDIS_CHANNEL_PREFIX: perf:chat187:chat
+      REDIS_HEALTH_ENABLED: 'false'
+      OTEL_JAVAAGENT_ENABLED: 'false'
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+      JAVA_OPTS: '-Xms256m -Xmx768m -Xlog:gc*:file=/tmp/chat187-gc.log:time,uptime,level,tags:filecount=3,filesize=16M'
+    ports: ['127.0.0.1:18083:8081']
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:8080/readyz]

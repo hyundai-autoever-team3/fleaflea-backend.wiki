@@ -1,0 +1,4 @@
+NAME                  STATUS
+fleaflea-k6-runner    TERMINATED
+fleaflea-perf-server  TERMINATED
+fleaflea-prod-01      RUNNING

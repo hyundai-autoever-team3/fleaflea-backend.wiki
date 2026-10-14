@@ -1,0 +1,62 @@
+{
+  "commit": "ac776e0685fdd0868d1da76f90d4961f4981885c",
+  "jar_sha256": "bc7eb1128e56d5900d4ab1b64af3f48348fd8f9730e20ee7c499e838a86c551f",
+  "image": "fleaflea-perf:chat187-ac776e0",
+  "k6": "v2.3.0 (e088784614), pinned digest e66db15b860113878fa74670e31f5e274830b7b6e42c8bff28b2f2d86a257603",
+  "project": "fleaflea-511001",
+  "zone": "asia-northeast3-a",
+  "test_vm": "fleaflea-perf-server",
+  "load_vm": "fleaflea-k6-runner",
+  "machine_type_each": "e2-standard-2 (2 vCPU, 8 GB)",
+  "apps": "2 instances on same test VM; 1 CPU and 1 GiB each",
+  "pairs": 10,
+  "websocket_connections": 20,
+  "message_interval_ms": 3000,
+  "otel_agent_enabled": false,
+  "database": "PostgreSQL 16; test-only existing volume",
+  "redis": "Redis 7.4; test-only instance",
+  "image_storage": "test-only MinIO",
+  "soak_seconds": 1800,
+  "redis_fault_cycles": 3,
+  "app_recreation_cycles": 3,
+  "preflight": "first 45s run p95 1032ms failed, all 150 persisted ACK/live received; second 45s run passed p95 263.75ms",
+  "status": "completed; both test VMs TERMINATED; production VM remains RUNNING",
+  "runs": 5,
+  "db_validation": [
+    {
+      "run": "chat187-app3",
+      "persisted": 2000,
+      "distinct": 2000,
+      "first_created": "2026-10-14 14:20:54.841424",
+      "last_created": "2026-10-14 14:30:52.134774"
+    },
+    {
+      "run": "chat187-preflight",
+      "persisted": 150,
+      "distinct": 150,
+      "first_created": "2026-10-14 13:43:27.865156",
+      "last_created": "2026-10-14 13:44:09.740109"
+    },
+    {
+      "run": "chat187-redis3",
+      "persisted": 800,
+      "distinct": 800,
+      "first_created": "2026-10-14 14:16:24.207556",
+      "last_created": "2026-10-14 14:20:21.361281"
+    },
+    {
+      "run": "chat187-soak30m",
+      "persisted": 6000,
+      "distinct": 6000,
+      "first_created": "2026-10-14 13:45:39.343614",
+      "last_created": "2026-10-14 14:15:37.177186"
+    },
+    {
+      "run": "chat187-warmup2",
+      "persisted": 150,
+      "distinct": 150,
+      "first_created": "2026-10-14 13:44:50.990836",
+      "last_created": "2026-10-14 13:45:33.263148"
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "commit": "ac776e0685fdd0868d1da76f90d4961f4981885c",
+  "runs": [
+    {
+      "run": "chat187-app3",
+      "duration_seconds": 605.866921412,
+      "sent": 2000,
+      "acknowledged": 2000,
+      "live_received": 1130,
+      "rest_recovered": 870,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "socket_errors": 1650,
+      "business_errors": 0,
+      "unexpected_disconnects": 0,
+      "reconnections": 30,
+      "completed_pairs": 10,
+      "recovery_rate": 1,
+      "latency": {
+        "med": 54,
+        "p(90)": 96.10000000000002,
+        "p(95)": 123.54999999999995,
+        "p(99)": 290.84000000000015,
+        "max": 359,
+        "avg": 59.86725663716814
+      },
+      "failed_thresholds": [],
+      "exit_code": 0,
+      "start_timestamp": 1791987653.102319
+    },
+    {
+      "run": "chat187-preflight",
+      "duration_seconds": 48.498935820999996,
+      "sent": 150,
+      "acknowledged": 150,
+      "live_received": 150,
+      "rest_recovered": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "socket_errors": 0,
+      "business_errors": 0,
+      "unexpected_disconnects": 0,
+      "reconnections": 0,
+      "completed_pairs": 10,
+      "recovery_rate": null,
+      "latency": {
+        "avg": 296.7,
+        "med": 227.5,
+        "p(90)": 496.3999999999998,
+        "p(95)": 1031.9999999999993,
+        "p(99)": 1392.9499999999987,
+        "max": 1468
+      },
+      "failed_thresholds": [
+        "chat_relay_latency_ms"
+      ],
+      "exit_code": 99,
+      "start_timestamp": 1791985404.959617
+    },
+    {
+      "run": "chat187-redis3",
+      "duration_seconds": 245.215043149,
+      "sent": 800,
+      "acknowledged": 800,
+      "live_received": 770,
+      "rest_recovered": 30,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "socket_errors": 0,
+      "business_errors": 0,
+      "unexpected_disconnects": 0,
+      "reconnections": 0,
+      "completed_pairs": 10,
+      "recovery_rate": 1,
+      "latency": {
+        "p(99)": 12579.31,
+        "max": 12640,
+        "avg": 811.3467532467532,
+        "med": 30,
+        "p(90)": 4051.4,
+        "p(95)": 6943
+      },
+      "failed_thresholds": [],
+      "exit_code": 0,
+      "start_timestamp": 1791987382.562917
+    },
+    {
+      "run": "chat187-soak30m",
+      "duration_seconds": 1802.778770571,
+      "sent": 6000,
+      "acknowledged": 6000,
+      "live_received": 6000,
+      "rest_recovered": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "socket_errors": 0,
+      "business_errors": 0,
+      "unexpected_disconnects": 0,
+      "reconnections": 0,
+      "completed_pairs": 10,
+      "recovery_rate": null,
+      "latency": {
+        "p(95)": 83,
+        "p(99)": 144.01000000000022,
+        "max": 283,
+        "avg": 33.43483333333333,
+        "med": 27,
+        "p(90)": 64
+      },
+      "failed_thresholds": [],
+      "exit_code": 0,
+      "start_timestamp": 1791985537.715898
+    },
+    {
+      "run": "chat187-warmup2",
+      "duration_seconds": 47.738208494,
+      "sent": 150,
+      "acknowledged": 150,
+      "live_received": 150,
+      "rest_recovered": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "socket_errors": 0,
+      "business_errors": 0,
+      "unexpected_disconnects": 0,
+      "reconnections": 0,
+      "completed_pairs": 10,
+      "recovery_rate": null,
+      "latency": {
+        "p(90)": 229,
+        "p(95)": 263.7499999999999,
+        "p(99)": 310.2199999999998,
+        "max": 326,
+        "avg": 132.31333333333333,
+        "med": 123.5
+      },
+      "failed_thresholds": [],
+      "exit_code": 0,
+      "start_timestamp": 1791985489.315448
+    }
+  ],
+  "five_minute_windows": [
+    {
+      "run": "chat187-app3",
+      "from_minute": 0,
+      "to_minute": 5,
+      "p95_ms": 149.05,
+      "sent": 1000,
+      "acknowledged": 1000,
+      "live_received": 400
+    },
+    {
+      "run": "chat187-app3",
+      "from_minute": 5,
+      "to_minute": 10,
+      "p95_ms": 101.55,
+      "sent": 1000,
+      "acknowledged": 1000,
+      "live_received": 730
+    },
+    {
+      "run": "chat187-preflight",
+      "from_minute": 0,
+      "to_minute": 5,
+      "p95_ms": 1032.0,
+      "sent": 150,
+      "acknowledged": 150,
+      "live_received": 150
+    },
+    {
+      "run": "chat187-redis3",
+      "from_minute": 0,
+      "to_minute": 5,
+      "p95_ms": 6943.0,
+      "sent": 800,
+      "acknowledged": 800,
+      "live_received": 770
+    },
+    {
+      "run": "chat187-soak30m",
+      "from_minute": 0,
+      "to_minute": 5,
+      "p95_ms": 146.05,
+      "sent": 1000,
+      "acknowledged": 1000,
+      "live_received": 1000
+    },
+    {
+      "run": "chat187-soak30m",
+      "from_minute": 5,
+      "to_minute": 10,
+      "p95_ms": 69.05,
+      "sent": 1000,
+      "acknowledged": 1000,
+      "live_received": 1000
+    },
+    {
+      "run": "chat187-soak30m",
+      "from_minute": 10,
+      "to_minute": 15,
+      "p95_ms": 66.0,
+      "sent": 1000,
+      "acknowledged": 1000,
+      "live_received": 1000
+    },
+    {
+      "run": "chat187-soak30m",
+      "from_minute": 15,
+      "to_minute": 20,
+      "p95_ms": 64.0,
+      "sent": 1000,
+      "acknowledged": 1000,
+      "live_received": 1000
+    },
+    {
+      "run": "chat187-soak30m",
+      "from_minute": 20,
+      "to_minute": 25,
+      "p95_ms": 58.0,
+      "sent": 1000,
+      "acknowledged": 1000,
+      "live_received": 1000
+    },
+    {
+      "run": "chat187-soak30m",
+      "from_minute": 25,
+      "to_minute": 30,
+      "p95_ms": 63.05,
+      "sent": 1000,
+      "acknowledged": 1000,
+      "live_received": 1000
+    },
+    {
+      "run": "chat187-warmup2",
+      "from_minute": 0,
+      "to_minute": 5,
+      "p95_ms": 263.75,
+      "sent": 150,
+      "acknowledged": 150,
+      "live_received": 150
+    }
+  ]
+}
