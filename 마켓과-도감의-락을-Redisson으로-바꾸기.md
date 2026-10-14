@@ -1,6 +1,6 @@
-**작업 도메인:** 마켓·도감 · **기술 주제:** 동시성·분산 락 · **작성자:** [SeungJunS0ng](https://github.com/SeungJunS0ng) · **작성일:** 2026년 10월 14일(KST)
+**작업 도메인:** 마켓·도감 · **기술 주제:** 동시성·분산 락 · **작성자:** [SeungJunS0ng](https://github.com/SeungJunS0ng) · **작성일:** 2026년 10월 14일(KST) · **수정일:** 2026년 10월 14일(KST)
 
-**확인 범위:** Redisson 전환 구현과 로컬 Redis·PostgreSQL 통합 테스트. 운영 배포와 DB 락 단독 대비 성능 비교는 이번 기록에 포함하지 않았다.
+**확인 범위:** PR #193의 main 병합, Redisson 전환 구현과 로컬 Redis·PostgreSQL 통합 테스트, 리뷰 반영 내용. 운영 배포 전환 절차의 실제 수행 여부와 DB 락 단독 대비 성능 우위는 이 기록에서 확인한 결과가 아니다.
 
 [팀 Wiki 홈](https://github.com/hyundai-autoever-team3/fleaflea-backend/wiki) → 마켓·도감 → 동시성
 
@@ -59,6 +59,24 @@ fleaflea:redisson:lock:collection-item:{collectionItemId}
 
 기존 PostgreSQL 비관적 락과 DB 제약 조건, 권한·상태 검증은 그대로 남겼다. Redis 락을 얻었다고 거래를 허용하는 것은 아니다. 여러 앱 인스턴스의 진입을 조율하는 역할과 DB에서 변경을 보호하는 역할을 함께 유지했다.
 
+## DB 락은 왜 그대로 남겼을까?
+
+Redisson을 적용했으니 DB 비관적 락은 빼도 되는지 다시 살펴봤다. 이번에는 기존 코드를 덜 바꾸려고 남긴 것이 아니라, 두 락이 보호하는 경계가 같지 않아서 유지했다.
+
+분산 락은 같은 Redis 키를 잡는 요청끼리 진입을 조율한다. 다른 진입점이 같은 키를 사용하지 않거나 구버전 앱이 이전 락을 사용하면 그 요청까지 막지는 못한다. 프로세스가 멈추거나 Watchdog 연장에 실패해 소유권을 잃은 뒤, 기존 요청이 늦게 DB 쓰기를 이어가는 경우도 생각해야 했다. 그래서 기존 DB 비관적 락과 제약 조건을 함께 유지했다.
+
+물론 DB 락을 남겼다고 모든 기능의 경합이 해결되는 것은 아니다. 모든 변경 경로가 같은 행을 잠그는지, 소유권과 상태 변경의 제약이 어디에서 확인되는지는 기능별로 봐야 한다. **현재 구성은 Redisson과 기존 DB 보호를 함께 사용하는 것이며, DB 락을 대체한 것으로 정리하지 않았다.**
+
+비관적 락을 없애거나 낙관적 락으로 바꾸는 작업은 보류했다. 낙관적 락을 검토한다면 버전 컬럼과 마이그레이션뿐 아니라 충돌 시 재시도와 사용자 응답, 여러 행에 걸친 상태·소유권 규칙도 함께 정해야 한다. `@Version`을 추가하는 것만으로 지금의 보호를 그대로 대체할 수 있다고 보지는 않았다.
+
+## 리뷰를 거치며 이름도 정리했다
+
+서비스에서는 특정 Redis 구현보다 “이 자원에 분산 락을 적용한다”는 의도가 먼저 보이도록 `@DistributedLock`과 `DistributedLockAspect`로 이름을 바꿨다. Redisson 연결 설정은 다른 설정 클래스와 맞춰 `global/config/RedissonConfig`로 옮겼다. 예외 클래스도 `DistributedLockBusyException`과 `DistributedLockUnavailableException`으로 맞췄다.
+
+이름을 바꾸면서 실제 Redis 키 문자열과 기존 환경변수, 오류 코드, `redis.lock.*` 지표 이름까지 바꾸지는 않았다. 서비스 코드의 이름을 정리하는 것과 운영에서 사용하던 설정·계측의 호환성은 구분했다.
+
+리뷰 과정에서 공유받은 [컬리의 Redisson 분산 락 글](https://helloworld.kurly.com/blog/distributed-redisson-lock/)도 참고했다. 트랜잭션이 끝난 뒤 락을 해제한다는 원칙은 현재 구현에서도 유지한다. 다만 글의 고정 lease나 `REQUIRES_NEW` 예시를 그대로 가져오지는 않고, 기존 트랜잭션 경계와 `afterCompletion` 처리를 유지했다.
+
 ## 오래 걸리는 작업은 어떻게 될까?
 
 이번 구현은 고정 lease를 전달하지 않는 다음 호출을 사용한다.
@@ -102,10 +120,11 @@ Redis 주소·포트·인증·database·SSL·연결 및 명령 타임아웃은 �
 | 실행 | 결과 |
 | --- | --- |
 | 전체 테스트 | 358개, 실패 0·오류 0·제외 2 |
-| 이후 최종 변경 관련 테스트 | 43개 통과 |
+| 초기 구현 후 관련 테스트 | 43개 통과 |
+| 리뷰 반영 후 관련 테스트 | 39개 통과 |
 | 최종 빌드 | `bootJar` 성공 |
 
-전체 358개와 최종 관련 43개는 서로 다른 실행 결과다. 마지막 변경까지 전체 테스트를 다시 358개 실행한 것으로 합쳐 쓰지는 않는다. 구현 기준은 `6e2069a`이며, 이 결과를 운영 부하나 모든 장애 조건의 검증으로 옮겨 쓰지도 않는다.
+전체 358개, 초기 관련 43개, 리뷰 반영 후 관련 39개는 서로 다른 실행 결과다. 마지막 변경까지 전체 테스트를 다시 358개 실행한 것으로 합쳐 쓰지는 않는다. 초기 구현은 `6e2069a`, 클래스명과 설정 위치까지 정리한 리뷰 반영 기준은 `a91ab5b`다. 이 결과를 운영 부하나 모든 장애 조건의 검증으로 옮겨 쓰지도 않는다.
 
 [#186 DB 락 단독·Redis/DB 락 비교](https://github.com/hyundai-autoever-team3/fleaflea-backend/issues/186)는 이번 작업에 포함하지 않았다. [#187 채팅 장시간 부하·반복 장애 복구 검증](https://github.com/hyundai-autoever-team3/fleaflea-backend/issues/187)도 별도 범위다. **Redisson 전환이 동작하는지 확인한 것과, Redis를 추가로 두는 비용을 비교한 것은 다른 결과로 남긴다.**
 
@@ -117,11 +136,24 @@ Redis 주소·포트·인증·database·SSL·연결 및 명령 타임아웃은 �
 
 최초 배포에서는 관련 쓰기 요청의 유입을 잠시 멈추고, 구버전의 진행 중 요청과 트랜잭션이 모두 끝난 뒤 신버전으로 전환해야 한다. 그다음 쓰기 요청을 재개한다. 이후 같은 키 규칙을 사용하는 Redisson 버전끼리는 공통 락을 사용하지만, 최초 전환 중에는 기존 배포 절차만 그대로 적용하지 않도록 주의해야 한다.
 
-이번에 바꾼 것은 마켓과 도감이 같은 자원을 잠그는 방식과 락의 수명 관리다. 운영 배포 완료까지 확인한 기록은 아니며, 이후에는 배포 전환 절차와 실제 경합 지표를 이어서 봐야 한다. DB 락 단독 비교를 진행할 때도 변경 보존을 먼저 확인하고, 그 뒤 대기 시간과 성공 처리량을 비교하는 기준은 유지한다.
+## 병합 이후 남겨 둔 작업
+
+PR #193은 2026년 10월 14일 main에 병합됐다. 도감 동시성 테스트 PR #174도 병합되어 상위 구현 이슈 #163은 완료로 정리했다. 구현이 반영됐다는 사실과 아직 실행하지 않은 비교·장시간 검증은 나눠 남겼다.
+
+| 작업 | 현재 상태 | 다시 진행할 기준 |
+| --- | --- | --- |
+| 마켓·도감 Redisson 적용 (#192, #193) | 구현·main 병합 완료 | 새 변경 경로를 추가하면 같은 키와 트랜잭션 경계 확인 |
+| DB 락 단독과 Redisson+DB 비교 (#186) | 미실행·보류 | DB 락 구성을 바꾸려 하거나 실제 락 대기·처리량 문제를 검토할 때 |
+| 채팅 장시간 부하·반복 장애 복구 (#187) | 미실행·후속 검증 대기 | 별도 환경·실행 시간·비용·중단 기준을 정한 뒤 진행 |
+| DB 비관적 락 제거·낙관적 락 전환 | 보류 | 변경 진입점과 DB 보호 범위, 충돌 처리·마이그레이션을 검토한 뒤 판단 |
+
+Redisson 사용은 확정했지만, 그 결정이 DB 락 단독보다 성능이 좋다는 측정 결과를 대신하지는 않는다. #186을 재개할 때는 예전 RedisLockRegistry 구성이 아니라 현재 Redisson+DB 구성을 대조군으로 고정한다. 변경 보존을 먼저 확인하고, 이후 대기 시간과 성공 처리량을 비교하는 기준은 유지한다.
+
+#187은 채팅 Redis Pub/Sub의 별도 검증이다. 30분 이상 지속 부하와 앱·Redis 반복 장애에서 저장·실시간 수신·REST 복구를 나눠 확인할 계획이며, 아직 장시간 안정성을 검증한 것으로 쓰지는 않는다. 프론트 연동과 이미지 개선 작업은 이 기록의 범위에서 제외했다.
 
 구현과 상세 설정은 아래에서 확인할 수 있다.
 
 - [마켓·도감 Redisson 분산 락 적용 — PR #193](https://github.com/hyundai-autoever-team3/fleaflea-backend/pull/193)
-- [상세 설정과 배포 조건](https://github.com/hyundai-autoever-team3/fleaflea-backend/blob/6e2069ad2c953b0f6801955ca5b53961329abee7/docs/concurrency/redisson-locks.md)
-- [락 획득·트랜잭션 완료 후 해제 구현](https://github.com/hyundai-autoever-team3/fleaflea-backend/blob/6e2069ad2c953b0f6801955ca5b53961329abee7/src/main/java/com/anabada/fleaflea/global/lock/RedisLockAspect.java)
-- [도감 아이템 기준 키 계산](https://github.com/hyundai-autoever-team3/fleaflea-backend/blob/6e2069ad2c953b0f6801955ca5b53961329abee7/src/main/java/com/anabada/fleaflea/domain/collectionitem/lock/CollectionLockKeys.java)
+- [상세 설정과 배포 조건](https://github.com/hyundai-autoever-team3/fleaflea-backend/blob/a91ab5b17a0b057dcc54fbd9197ec1ad9663366e/docs/concurrency/redisson-locks.md)
+- [락 획득·트랜잭션 완료 후 해제 구현](https://github.com/hyundai-autoever-team3/fleaflea-backend/blob/a91ab5b17a0b057dcc54fbd9197ec1ad9663366e/src/main/java/com/anabada/fleaflea/global/lock/DistributedLockAspect.java)
+- [도감 아이템 기준 키 계산](https://github.com/hyundai-autoever-team3/fleaflea-backend/blob/a91ab5b17a0b057dcc54fbd9197ec1ad9663366e/src/main/java/com/anabada/fleaflea/domain/collectionitem/lock/CollectionLockKeys.java)
