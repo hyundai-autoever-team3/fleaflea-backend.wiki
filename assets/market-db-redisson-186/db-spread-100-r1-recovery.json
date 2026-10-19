@@ -1,0 +1,6 @@
+{
+  "sampleUtc": "2026-10-19T01:33:31.885325+00:00",
+  "expectedWrites": 1201.0,
+  "windowSeconds": 180,
+  "source": "samples.jsonl"
+}
