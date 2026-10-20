@@ -121,3 +121,8 @@ HTTPS 인증서는 Certbot 타이머로 갱신하고, 갱신 후에는 Nginx 설
 - [권한 보완 후 성공한 CD 재실행](https://github.com/hyundai-autoever-team3/fleaflea-backend/actions/runs/38220562973)
 - [이미지 캐시가 포함된 최신 배포](https://github.com/hyundai-autoever-team3/fleaflea-backend/actions/runs/38222268219)
 - [배포 스크립트](https://github.com/hyundai-autoever-team3/fleaflea-backend/blob/d07d4a1c1e16ada7e63f45ce0236d357b5f7f5e7/deploy/gcp/deploy.sh) · [백업·이미지 정리 스크립트](https://github.com/hyundai-autoever-team3/fleaflea-backend/blob/d07d4a1c1e16ada7e63f45ce0236d357b5f7f5e7/deploy/gcp/operations.py)
+
+
+## 후속 확인 — 2026년 10월 20일
+
+본문의 배포 버전과 /actuator/health 확인은 10월 12일 당시 기록이다. 2026년 10월 20일 현재 외부 상태 확인은 https://api.fleaflea.app/readyz 를 사용한다. 해당 경로는 앱의 요청 수용 상태와 DB 연결을 확인하며 모든 기능의 정상을 보장하지는 않는다. 이미지 개선은 이후 목록 썸네일과 상품 상세 원본 URL 제공으로 이어졌다. URL 생성 시간과 실제 화면 로딩 시간은 구분하며, 화면 개선 폭은 같은 조건의 전후 측정이 있어야 수치로 말할 수 있다.
