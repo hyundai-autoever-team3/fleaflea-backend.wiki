@@ -13,3 +13,4 @@ FleaFlea를 개발하며 겪은 문제와 해결 과정을 모은 팀 기술 기
 | 채팅 | 장시간 연결·장애 복구 | [채팅은 오래 연결해도 이어질까? — 30분 지속·반복 장애 검증](./채팅은-오래-연결해도-이어질까) | [SeungJunS0ng](https://github.com/SeungJunS0ng) |
 | 공통 인프라 | 배포·운영 | [AWS에서 GCP로 옮기고 배포까지 정리하기](./AWS에서-GCP로-옮기고-배포까지-정리하기) | [SeungJunS0ng](https://github.com/SeungJunS0ng) |
 | 마켓·도감 | 동시성·분산 락 | [마켓과 도감의 락을 Redisson으로 바꾸기](./마켓과-도감의-락을-Redisson으로-바꾸기) | [SeungJunS0ng](https://github.com/SeungJunS0ng) |
+| 공통 인프라 | 개발 환경·배포 | [개발·운영 환경과 배포 흐름](./개발·운영-환경과-배포-흐름) | [SeungJunS0ng](https://github.com/SeungJunS0ng) |
